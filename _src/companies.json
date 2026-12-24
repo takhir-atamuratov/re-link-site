@@ -6,5 +6,12 @@
     "logo": "xm1066.svg",
     "android": "https://play.google.com/store/apps/details?id=uz.xm1066.client",
     "ios": "https://apps.apple.com/app/id6845939556"
+  },
+  {
+    "slug": "bo1054",
+    "name": "Taxi 1054",
+    "place": "Shofirkon",
+    "logo": "bo1054.svg",
+    "android": "https://play.google.com/store/apps/details?id=uz.bo1054.client"
   }
 ]

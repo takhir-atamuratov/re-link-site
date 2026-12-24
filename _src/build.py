@@ -26,8 +26,8 @@ PAGE = """<!DOCTYPE html>
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
-  if (ios) location.replace({ios_js});
-  else if (android) location.replace({android_js});
+  var store = ios ? {ios_js} : android ? {android_js} : null;
+  if (store) location.replace(store);
 }})();
 </script>
 <link rel="stylesheet" href="../site.css">
@@ -38,8 +38,7 @@ PAGE = """<!DOCTYPE html>
   <h1>{name}</h1>
   <p class="place">{place}</p>
   <a class="btn" href="{android}">Google Play</a>
-  <a class="btn" href="{ios}">App Store</a>
-</main>
+{ios_button}</main>
 </body>
 </html>
 """
@@ -49,6 +48,7 @@ def main():
     with open(os.path.join(SRC, 'companies.json'), encoding='utf-8') as f:
         companies = json.load(f)
     for c in companies:
+        ios = c.get('ios')  # no iPhone app: iPhone gets the page with Google Play only
         out = os.path.join(ROOT, c['slug'])
         os.makedirs(out, exist_ok=True)
         shutil.copyfile(os.path.join(SRC, c['logo']), os.path.join(out, 'logo.svg'))
@@ -56,9 +56,9 @@ def main():
             name=html.escape(c['name']),
             place=html.escape(c['place']),
             android=html.escape(c['android']),
-            ios=html.escape(c['ios']),
+            ios_button='  <a class="btn" href="%s">App Store</a>\n' % html.escape(ios) if ios else '',
             android_js=json.dumps(c['android']),
-            ios_js=json.dumps(c['ios']),
+            ios_js=json.dumps(ios),
         )
         with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(page)
