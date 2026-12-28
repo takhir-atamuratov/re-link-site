@@ -13,5 +13,12 @@
     "place": "Shofirkon",
     "logo": "bo1054.svg",
     "android": "https://play.google.com/store/apps/details?id=uz.bo1054.client"
+  },
+  {
+    "slug": "xm1134",
+    "name": "Taxi 1134",
+    "place": "Shovot",
+    "logo": "xm1134.svg",
+    "android": "https://play.google.com/store/apps/details?id=uz.xm1134.client"
   }
 ]
